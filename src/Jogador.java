@@ -1,5 +1,3 @@
-// O Código Correto para Jogador.java
-
 import java.awt.Graphics;
 import java.awt.Image;
 import java.io.File;
@@ -13,9 +11,9 @@ public class Jogador {
     private Image imagem;
 
     public Jogador() {
-        this.largura = 120; // Ajuste o tamanho conforme sua imagem
-        this.altura = 80;   // Ajuste o tamanho conforme sua imagem
-        this.x = (800 - this.largura) / 2; // Centraliza na tela
+        this.largura = 120; 
+        this.altura = 80;   
+        this.x = (800 - this.largura) / 2; 
         this.y = 450;
         this.velocidade = 15;
         this.carregandoLixo = false;
@@ -28,10 +26,9 @@ public class Jogador {
         }
     }
     
-    // --- O MÉTODO QUE ESTAVA FALTANDO ESTÁ AQUI ---
     public void resetar() {
-        this.x = (800 - this.largura) / 2; // Volta para o centro
-        this.carregandoLixo = false;      // Solta qualquer lixo
+        this.x = (800 - this.largura) / 2; 
+        this.carregandoLixo = false;      
         this.lixoCarregado = null;
     }
 
