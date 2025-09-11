@@ -1,4 +1,3 @@
-// Arquivo: Lixo.java
 import java.awt.Graphics;
 import java.awt.Image;
 import java.io.File;
@@ -36,11 +35,11 @@ public class Lixo {
     }
 
     public void desenhar(Graphics g) {
-        g.drawImage(imagem, x, y, 50, 50, null); // Desenha a imagem com tamanho 50x50
+        g.drawImage(imagem, x, y, 50, 50, null);
     }
 
     public void grudarNoJogador(Jogador jogador) {
-        this.x = jogador.x + (jogador.largura / 2) - 25; // 25 é metade do tamanho do lixo
-        this.y = jogador.y - 50; // 50 é o tamanho do lixo
+        this.x = jogador.x + (jogador.largura / 2) - 25; 
+        this.y = jogador.y - 50; 
     }
 }
