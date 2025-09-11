@@ -1,5 +1,3 @@
-// Arquivo: TelaJogo.java (com imagens das lixeiras e textos centralizados)
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -24,13 +22,11 @@ public class TelaJogo extends JPanel implements ActionListener {
     private int duracaoTremor = 0;
     private final int INTENSIDADE_TREMOR = 10;
 
-    // --- NOVAS VARIÁVEIS PARA AS IMAGENS DAS LIXEIRAS ---
     private Image imgLixeiraAzul;
     private Image imgLixeiraVermelha;
     private Image imgLixeiraVerde;
     private Image imgLixeiraAmarela;
 
-    // Retângulos para a lógica de colisão (mantemos como referência de área)
     private Rectangle lixeiraAzul = new Rectangle(80, 450, 100, 120);
     private Rectangle lixeiraVermelha = new Rectangle(260, 450, 100, 120);
     private Rectangle lixeiraVerde = new Rectangle(440, 450, 100, 120);
@@ -40,7 +36,6 @@ public class TelaJogo extends JPanel implements ActionListener {
         this.setPreferredSize(new Dimension(800, 600));
         random = new Random();
         
-        // --- CARREGAMENTO DAS IMAGENS DO FUNDO E DAS LIXEIRAS ---
         try {
             fundo = ImageIO.read(new File("res/fundo.png"));
             imgLixeiraAzul = ImageIO.read(new File("res/lixeira_azul.png"));
@@ -50,7 +45,6 @@ public class TelaJogo extends JPanel implements ActionListener {
         } catch (IOException e) { 
             System.err.println("Erro ao carregar imagem: " + e.getMessage());
             e.printStackTrace(); 
-            // Uma imagem de placeholder pode ser útil aqui se alguma falhar
         }
 
         jogador = new Jogador();
@@ -155,36 +149,29 @@ public class TelaJogo extends JPanel implements ActionListener {
         }
     }
     
-    // --- MÉTODO REVISADO PARA DESENHAR IMAGENS E TEXTOS CENTRALIZADOS ---
     private void desenharLixeirasETextos(Graphics g) {
-        // Desenha as imagens das lixeiras
         if (imgLixeiraAzul != null) g.drawImage(imgLixeiraAzul, lixeiraAzul.x, lixeiraAzul.y, lixeiraAzul.width, lixeiraAzul.height, null);
         if (imgLixeiraVermelha != null) g.drawImage(imgLixeiraVermelha, lixeiraVermelha.x, lixeiraVermelha.y, lixeiraVermelha.width, lixeiraVermelha.height, null);
         if (imgLixeiraVerde != null) g.drawImage(imgLixeiraVerde, lixeiraVerde.x, lixeiraVerde.y, lixeiraVerde.width, lixeiraVerde.height, null);
         if (imgLixeiraAmarela != null) g.drawImage(imgLixeiraAmarela, lixeiraAmarela.x, lixeiraAmarela.y, lixeiraAmarela.width, lixeiraAmarela.height, null);
         
-        // Desenha os nomes das lixeiras centralizados na imagem
         g.setColor(Color.WHITE);
-        Font fontNomesLixeiras = new Font("Arial", Font.BOLD, 14); // Fonte ligeiramente menor para caber
+        Font fontNomesLixeiras = new Font("Arial", Font.BOLD, 14); 
         g.setFont(fontNomesLixeiras);
         FontMetrics fm = g.getFontMetrics(fontNomesLixeiras);
 
-        // PAPEL
         String textoPapel = "PAPEL";
         int larguraPapel = fm.stringWidth(textoPapel);
         g.drawString(textoPapel, lixeiraAzul.x + (lixeiraAzul.width - larguraPapel) / 2, lixeiraAzul.y + lixeiraAzul.height / 2 + fm.getAscent() / 2);
 
-        // PLÁSTICO
         String textoPlastico = "PLÁSTICO";
         int larguraPlastico = fm.stringWidth(textoPlastico);
         g.drawString(textoPlastico, lixeiraVermelha.x + (lixeiraVermelha.width - larguraPlastico) / 2, lixeiraVermelha.y + lixeiraVermelha.height / 2 + fm.getAscent() / 2);
         
-        // VIDRO
         String textoVidro = "VIDRO";
         int larguraVidro = fm.stringWidth(textoVidro);
         g.drawString(textoVidro, lixeiraVerde.x + (lixeiraVerde.width - larguraVidro) / 2, lixeiraVerde.y + lixeiraVerde.height / 2 + fm.getAscent() / 2);
-
-        // METAL
+        
         String textoMetal = "METAL";
         int larguraMetal = fm.stringWidth(textoMetal);
         g.drawString(textoMetal, lixeiraAmarela.x + (lixeiraAmarela.width - larguraMetal) / 2, lixeiraAmarela.y + lixeiraAmarela.height / 2 + fm.getAscent() / 2);
